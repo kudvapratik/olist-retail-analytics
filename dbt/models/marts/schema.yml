@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: fct_order_items
+    description: "fact table at order line item grain - one row per item per order"
+    columns:
+      - name: order_item_id
+        description: "composite key: order_id || '-' || order_item_id"
+        tests:
+          - unique
+          - not_null
+      - name: order_id
+        tests:
+          - not_null
+      - name: item_revenue
+        tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+
+  - name: dim_customers
+    description: "one row per unique customer (customer_unique_id)"
+    columns:
+      - name: customer_unique_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_products
+    description: "one row per product with english category name and weight band"
+    columns:
+      - name: product_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_sellers
+    description: "one row per seller"
+    columns:
+      - name: seller_id
+        tests:
+          - unique
+          - not_null

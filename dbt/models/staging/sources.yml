@@ -1,0 +1,26 @@
+version: 2
+
+sources:
+  - name: raw
+    database: RETAIL_DW
+    schema: RAW
+    description: "raw olist csv data loaded from s3 via copy into"
+
+    tables:
+      - name: olist_orders
+        description: "one row per order, order-level timestamps and status"
+
+      - name: olist_order_items
+        description: "one row per line item within an order - fact grain"
+
+      - name: olist_customers
+        description: "one row per customer_id (order-scoped), customer_unique_id is the real person"
+
+      - name: olist_products
+        description: "one row per product, includes portuguese category name"
+
+      - name: olist_sellers
+        description: "one row per seller"
+
+      - name: product_category_name_translation
+        description: "lookup table mapping portuguese category names to english"

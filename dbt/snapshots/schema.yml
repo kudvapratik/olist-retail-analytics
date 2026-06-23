@@ -1,0 +1,26 @@
+version: 2
+
+snapshots:
+  - name: snap_customers
+    description: >
+      scd type 2 snapshot of customer address data, keyed on customer_unique_id.
+      captures changes to city, state, and zip code over time. dbt adds
+      dbt_valid_from and dbt_valid_to columns automatically - a null dbt_valid_to
+      means that row is the current active record for that customer.
+    columns:
+      - name: customer_unique_id
+        description: "real person identifier - one person can have multiple historical rows"
+        tests:
+          - not_null
+      - name: dbt_valid_from
+        description: "timestamp when this version of the customer record became active"
+        tests:
+          - not_null
+      - name: dbt_valid_to
+        description: "timestamp when this record was superseded - null means currently active"
+      - name: customer_city
+        tests:
+          - not_null
+      - name: customer_state
+        tests:
+          - not_null
