@@ -1,0 +1,119 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 436.25,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1701.25,
+            "y": 0
+          },
+          "nodeIndex": "DateAutoTemplate",
+          "nodeLineageTag": "34e7299e-4a23-4fc5-96d3-a1fcdc1948b8",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1845.25,
+            "y": 309.8125
+          },
+          "nodeIndex": "_measures",
+          "size": {
+            "height": 295,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 323
+          },
+          "nodeIndex": "dim_customers",
+          "size": {
+            "height": 334,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 823.5,
+            "y": 520.625
+          },
+          "nodeIndex": "dim_date",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 434,
+            "y": 3
+          },
+          "nodeIndex": "dim_products",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 829,
+            "y": 248
+          },
+          "nodeIndex": "dim_sellers",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 464,
+            "y": 384
+          },
+          "nodeIndex": "fct_order_items",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1174.25,
+            "y": 70.0625
+          },
+          "nodeIndex": "security_map",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 80,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

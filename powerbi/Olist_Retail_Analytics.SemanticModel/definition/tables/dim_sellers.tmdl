@@ -1,0 +1,52 @@
+table dim_sellers
+	lineageTag: 15885074-f19e-4cb1-860a-a85153c4c80e
+
+	column SELLER_ID
+		dataType: string
+		lineageTag: 42594c48-fc99-4bfc-9ccc-e60d32a93f8c
+		summarizeBy: none
+		sourceColumn: SELLER_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SELLER_CITY
+		dataType: string
+		lineageTag: e777b4c9-507f-4dee-8965-2e7752ba8741
+		summarizeBy: none
+		sourceColumn: SELLER_CITY
+
+		annotation SummarizationSetBy = Automatic
+
+	column SELLER_STATE
+		dataType: string
+		lineageTag: 8376a461-5d57-4314-8463-84bfdb94d0ec
+		summarizeBy: none
+		sourceColumn: SELLER_STATE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SELLER_ZIP_CODE_PREFIX
+		dataType: string
+		lineageTag: da09d3a8-0ea8-4203-a448-023248199b17
+		summarizeBy: none
+		sourceColumn: SELLER_ZIP_CODE_PREFIX
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_sellers = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases(SnowflakeServer, SnowflakeWarehouse, [Role=SnowflakeRole]),
+				    RETAIL_DW_Database = Source{[Name="RETAIL_DW",Kind="Database"]}[Data],
+				    MARTS_Schema = RETAIL_DW_Database{[Name="MARTS",Kind="Schema"]}[Data],
+				    DIM_SELLERS_Table = MARTS_Schema{[Name="DIM_SELLERS",Kind="Table"]}[Data]
+				in
+				    DIM_SELLERS_Table
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

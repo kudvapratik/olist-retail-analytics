@@ -1,0 +1,9 @@
+role Executive
+	modelPermission: read
+
+	tablePermission fct_order_items
+
+		columnPermission ESTIMATED_PROFIT = read
+
+	annotation PBI_Id = 0f83eff6212c4510bc3730840210811f
+

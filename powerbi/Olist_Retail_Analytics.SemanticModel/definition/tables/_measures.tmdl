@@ -1,0 +1,111 @@
+table _measures
+	lineageTag: a8568abe-d410-4bdf-9c7b-f547d945d999
+
+	measure 'Total Revenue' = SUM(fct_order_items[ITEM_REVENUE])
+		lineageTag: bbeaf0bb-63b8-46ed-9918-63814d7a599d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Orders' = DISTINCTCOUNT(fct_order_items[ORDER_ID])
+		formatString: 0
+		lineageTag: 4dc806b8-34d3-4f33-a7cd-9e7da28a29c6
+
+	measure 'Avg Order Value' = DIVIDE([Total Revenue], [Total Orders])
+		lineageTag: bc4c200f-0c66-4b64-8bd9-3ef79db18c2e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Gross Profit' = SUM(fct_order_items[ESTIMATED_PROFIT])
+		lineageTag: 59dcc77c-5b74-4e04-9f7a-a61f63993b3c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Gross Margin %' = DIVIDE([Gross Profit], [Total Revenue])
+		lineageTag: bd3c81da-c982-4fa4-aa30-d703ae7396bf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'On-Time Delivery %' =
+			
+			VAR OnTime = SUMX(fct_order_items, IF(fct_order_items[IS_ON_TIME] = TRUE(), 1, 0))
+			VAR Late = SUMX(fct_order_items, IF(fct_order_items[IS_ON_TIME] = FALSE() && NOT ISBLANK(fct_order_items[IS_ON_TIME]), 1, 0))
+			RETURN
+			    DIVIDE(OnTime, OnTime + Late)
+		formatString: 0
+		lineageTag: 06d0a90f-5fbe-48d0-8a70-559d148d4bb7
+
+	measure OnTime = COUNTROWS(FILTER(fct_order_items, FORMAT(fct_order_items[IS_ON_TIME],"General") = "True"))
+		formatString: 0
+		lineageTag: 4c69e5e4-8b93-4e25-a2d2-bc869605a9e9
+
+	measure 'Revenue PY' =
+			
+			CALCULATE(
+			    [Total Revenue],
+			    SAMEPERIODLASTYEAR('dim_date'[Date])
+			)
+		lineageTag: 59771acd-2b00-4b45-94c0-e43c4ebfa807
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue YoY %' = ```
+			
+			DIVIDE(
+			    [Total Revenue] - [Revenue PY],
+			    [Revenue PY]    
+			)
+			```
+		lineageTag: e74f1139-33ed-481c-9998-7f92777e1486
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue MTD' =
+			
+			CALCULATE(
+			    [Total Revenue],
+			    DATESMTD('dim_date'[Date])
+			)
+		lineageTag: eb324a84-bc78-4dee-8a62-37040b5b15e6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue Rolling 3M' =
+			
+			CALCULATE(
+			    [Total Revenue],
+			    DATESINPERIOD(
+			        'dim_date'[Date],
+			        LASTDATE('dim_date'[Date]),
+			        -3,
+			        MONTH
+			    )
+			)
+		lineageTag: aa956c80-af04-4f2d-9ff2-6fce5d70c0a9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Dynamic Title' =
+			
+			VAR SelectedYear = SELECTEDVALUE('dim_date'[Year], "All Years")
+			VAR YoY = [Revenue YoY %]
+			VAR Direction = IF(YoY > 0, "▲", "▼")
+			VAR YoYFormatted = FORMAT(ABS(YoY), "0.0%")
+			RETURN
+			    "Revenue " & Direction & " " & YoYFormatted & " vs Prior Year | " & SelectedYear
+		lineageTag: 533bf9ea-96a8-4402-b578-19b39359c6dc
+
+	column 'Dummy Column'
+		isHidden
+		formatString: 0
+		lineageTag: deba9134-a15f-42d3-ade8-904ca0df0b78
+		summarizeBy: sum
+		sourceColumn: [x]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _measures = calculated
+		mode: import
+		source = ROW("x", BLANK())
+
+	annotation PBI_Id = 08fd5e7a16714ac38b828b10af4c681e
+
