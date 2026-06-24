@@ -1,0 +1,16 @@
+role Seller_View
+	modelPermission: read
+
+	tablePermission security_map =
+			IF(
+			    CONTAINSSTRING(USERPRINCIPALNAME(), "@"),
+			    [user_email] = USERPRINCIPALNAME(),
+			    [user_id] = USERPRINCIPALNAME()
+			)
+
+	tablePermission fct_order_items
+
+		columnPermission ESTIMATED_PROFIT = none
+
+	annotation PBI_Id = fd3097a0c9f342e0a9eafcd0721a954b
+

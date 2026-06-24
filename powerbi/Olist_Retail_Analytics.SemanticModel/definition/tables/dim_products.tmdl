@@ -1,0 +1,89 @@
+table dim_products
+	lineageTag: a37fba96-4a84-441e-a9ff-884d86263f66
+
+	column PRODUCT_ID
+		dataType: string
+		lineageTag: 49c922c9-0eec-40fe-b7f4-97fb277e655b
+		summarizeBy: none
+		sourceColumn: PRODUCT_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUCT_CATEGORY
+		dataType: string
+		lineageTag: 8772c6bd-1105-49f7-ae0b-9a07e5e52ee7
+		summarizeBy: none
+		sourceColumn: PRODUCT_CATEGORY
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUCT_WEIGHT_G
+		dataType: double
+		formatString: 0
+		lineageTag: bad713c0-3cce-47f4-b447-4764e96786c2
+		summarizeBy: none
+		sourceColumn: PRODUCT_WEIGHT_G
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUCT_LENGTH_CM
+		dataType: double
+		formatString: 0
+		lineageTag: d9ad8e16-bd74-4563-97b5-d654fcafc73f
+		summarizeBy: none
+		sourceColumn: PRODUCT_LENGTH_CM
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUCT_HEIGHT_CM
+		dataType: double
+		formatString: 0
+		lineageTag: 019c5ae9-11bb-49aa-bb78-ad5dd49a767e
+		summarizeBy: none
+		sourceColumn: PRODUCT_HEIGHT_CM
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUCT_WIDTH_CM
+		dataType: double
+		formatString: 0
+		lineageTag: 47b495a7-9c0c-4a89-8ecd-23b2fc0b5a7c
+		summarizeBy: none
+		sourceColumn: PRODUCT_WIDTH_CM
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUCT_PHOTOS_QTY
+		dataType: double
+		formatString: 0
+		lineageTag: 2f5b822c-259c-4e45-8645-9597a03cebdb
+		summarizeBy: none
+		sourceColumn: PRODUCT_PHOTOS_QTY
+
+		annotation SummarizationSetBy = Automatic
+
+	column WEIGHT_BAND
+		dataType: string
+		lineageTag: 737c8678-13ee-4cd7-bbd0-0a0d2ac4da44
+		summarizeBy: none
+		sourceColumn: WEIGHT_BAND
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_products = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases(SnowflakeServer, SnowflakeWarehouse, [Role=SnowflakeRole]),
+				    RETAIL_DW_Database = Source{[Name="RETAIL_DW",Kind="Database"]}[Data],
+				    MARTS_Schema = RETAIL_DW_Database{[Name="MARTS",Kind="Schema"]}[Data],
+				    DIM_PRODUCTS_Table = MARTS_Schema{[Name="DIM_PRODUCTS",Kind="Table"]}[Data]
+				in
+				    DIM_PRODUCTS_Table
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

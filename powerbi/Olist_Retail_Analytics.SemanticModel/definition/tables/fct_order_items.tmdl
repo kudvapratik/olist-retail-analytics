@@ -1,0 +1,178 @@
+table fct_order_items
+	lineageTag: 3f33015f-ead0-493f-a8bf-368e2a4d6b23
+
+	column ORDER_ITEM_ID
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: b0991a81-29eb-4ec5-a586-62256cc1a5d1
+		summarizeBy: none
+		sourceColumn: ORDER_ITEM_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ORDER_ID
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: b2ffdaf2-3938-4342-818a-66ecfafdced0
+		summarizeBy: none
+		sourceColumn: ORDER_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUCT_ID
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 608c27b4-2b01-40a6-a42b-934130502620
+		summarizeBy: none
+		sourceColumn: PRODUCT_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SELLER_ID
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 0c2b7b60-0e20-45bb-bbb1-d1ed06eb4cb2
+		summarizeBy: none
+		sourceColumn: SELLER_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUSTOMER_ID
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 353c20be-ca68-47be-b3f8-22ee7094fbd0
+		summarizeBy: none
+		sourceColumn: CUSTOMER_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ORDER_DATE
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 70c32f2f-978a-433e-88ee-3b201151a8d8
+		summarizeBy: none
+		sourceColumn: ORDER_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ORDER_STATUS
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: fc607af1-e127-4d76-a7b8-3bb090bf27d4
+		summarizeBy: none
+		sourceColumn: ORDER_STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column IS_ON_TIME
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 0f285498-55d7-4ca3-a3ac-7904147b1fd3
+		summarizeBy: none
+		sourceColumn: IS_ON_TIME
+
+		annotation SummarizationSetBy = Automatic
+
+	column ACTUAL_DELIVERY_DAYS
+		dataType: double
+		sourceProviderType: decimal(9, 0)
+		lineageTag: 31f3e965-42ce-4540-bc25-e4b522e38460
+		summarizeBy: sum
+		sourceColumn: ACTUAL_DELIVERY_DAYS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ITEM_REVENUE
+		dataType: double
+		sourceProviderType: decimal(10, 2)
+		lineageTag: 96d52b2e-91ba-485a-be69-271b48287b54
+		summarizeBy: sum
+		sourceColumn: ITEM_REVENUE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FREIGHT_VALUE
+		dataType: double
+		sourceProviderType: decimal(10, 2)
+		lineageTag: 7decdc6d-2493-4723-9243-5c4a1b994533
+		summarizeBy: sum
+		sourceColumn: FREIGHT_VALUE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TOTAL_VALUE
+		dataType: double
+		sourceProviderType: decimal(11, 2)
+		lineageTag: 35dca4bf-929b-46e0-b40b-9cfbccc0d51c
+		summarizeBy: sum
+		sourceColumn: TOTAL_VALUE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ESTIMATED_PROFIT
+		dataType: double
+		sourceProviderType: decimal(14, 2)
+		lineageTag: 27e8e40c-2bcb-4382-b5be-2babe19cbb14
+		summarizeBy: sum
+		sourceColumn: ESTIMATED_PROFIT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PRODUCT_CATEGORY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 41690c66-9ea4-49ab-9a25-297f9f895ef7
+		summarizeBy: none
+		sourceColumn: PRODUCT_CATEGORY
+
+		annotation SummarizationSetBy = Automatic
+
+	column SELLER_STATE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: c6de4181-3c4b-4769-90aa-53864a5bedcc
+		summarizeBy: none
+		sourceColumn: SELLER_STATE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SELLER_CITY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 3a1c84be-4d2c-4f07-99b7-43c01a739d44
+		summarizeBy: none
+		sourceColumn: SELLER_CITY
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_order_items = m
+		mode: directQuery
+		source =
+				let
+				    Source = Snowflake.Databases(SnowflakeServer, SnowflakeWarehouse, [Role=SnowflakeRole]),
+				    RETAIL_DW_Database = Source{[Name="RETAIL_DW",Kind="Database"]}[Data],
+				    MARTS_Schema = RETAIL_DW_Database{[Name="MARTS",Kind="Schema"]}[Data],
+				    FCT_ORDER_ITEMS_Table = MARTS_Schema{[Name="FCT_ORDER_ITEMS",Kind="Table"]}[Data]
+				in
+				    FCT_ORDER_ITEMS_Table
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

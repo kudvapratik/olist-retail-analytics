@@ -1,3 +1,9 @@
+# power bi
+*.pbix
+powerbi/**/.pbi/localSettings.json
+powerbi/**/cache/
+
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]

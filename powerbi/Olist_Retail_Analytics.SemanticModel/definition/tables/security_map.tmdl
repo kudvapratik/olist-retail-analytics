@@ -1,0 +1,50 @@
+table security_map
+	lineageTag: 1ea43500-03ea-45b5-a35c-8b5dc0300afa
+
+	column user_email
+		dataType: string
+		lineageTag: 6a363124-9cdd-45f4-85d2-c0b385a5f385
+		summarizeBy: none
+		sourceColumn: user_email
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_id
+		dataType: string
+		lineageTag: f8d9a1f7-73ea-4ef2-abf6-5c6415f1141c
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column user_id
+		dataType: string
+		lineageTag: b8fe7017-df30-4314-80c4-06359d635183
+		summarizeBy: none
+		sourceColumn: user_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: f9a9e09a-b437-4b1f-b0d0-11311a7ceb74
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	partition security_map = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45Wyssszk82NjCzMHRIzE1NTKnUS87PVdJRMjAwNjU1STVKSU41NDdLMgUCY1PjVJM0oLBpYrIFUElwaJCbo7NrTExBUWJJJkggQCk2FgA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [user_email = _t, seller_id = _t, user_id = _t, state = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"user_email", type text}, {"seller_id", type text}})
+				in
+				  #"Changed Type"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

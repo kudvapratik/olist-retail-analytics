@@ -1,0 +1,22 @@
+relationship 81541fee-1e3c-66c6-1413-2bc643e47658
+	fromColumn: fct_order_items.ORDER_DATE
+	toColumn: dim_date.Date
+
+relationship 400db967-c70f-0247-dbe1-e831af290815
+	fromColumn: fct_order_items.PRODUCT_ID
+	toColumn: dim_products.PRODUCT_ID
+
+relationship b744d94e-4626-6760-7c36-44551d5e8dde
+	fromColumn: fct_order_items.SELLER_ID
+	toColumn: dim_sellers.SELLER_ID
+
+relationship 0be63550-5191-7a90-963f-a24c40ba3c6e
+	fromColumn: fct_order_items.CUSTOMER_ID
+	toColumn: dim_customers.CUSTOMER_UNIQUE_ID
+
+relationship AutoDetected_ee391eb7-df3e-4747-95ba-119caef7fda4
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: security_map.seller_id
+	toColumn: dim_sellers.SELLER_ID
+

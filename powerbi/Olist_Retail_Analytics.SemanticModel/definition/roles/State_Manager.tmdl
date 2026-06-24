@@ -1,0 +1,22 @@
+role State_Manager
+	modelPermission: read
+
+	tablePermission dim_sellers =
+			[SELLER_STATE] = MAXX(
+			    FILTER(
+			        security_map,
+			        IF(
+			            CONTAINSSTRING(USERPRINCIPALNAME(), "@"),
+			            security_map[user_email] = USERPRINCIPALNAME(),
+			            security_map[user_id] = USERPRINCIPALNAME()
+			        )
+			    ),
+			    security_map[state]
+			)
+
+	tablePermission fct_order_items
+
+		columnPermission ESTIMATED_PROFIT = read
+
+	annotation PBI_Id = 62139a45af684c239a6fe08e4f4c0a05
+

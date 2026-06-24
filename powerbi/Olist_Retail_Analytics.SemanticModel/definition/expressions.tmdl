@@ -1,0 +1,28 @@
+expression SnowflakeServer = "hwb24189.snowflakecomputing.com" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 945cca7e-7539-4689-bd0e-7e68a5bb17d6
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression SnowflakeWarehouse = "BI_WH" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 44e2fb3c-0966-4b92-a93a-dd4a2eea0c2b
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression SnowflakeDatabase = "RETAIL_DW" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: b187ad6b-686b-4152-ab9d-2dddcd438866
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression SnowflakeRole = "BI_ROLE" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 1f8bbcc4-bf4a-4f43-8d0d-e580d6615dd8
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
